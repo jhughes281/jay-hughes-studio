@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Hughes — I build storefronts for the web</title>
+<meta name="description" content="Jay Hughes hand-builds custom websites for real businesses — restaurants, barbershops, ministries, shops. No templates, no page builders. Walk the street.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23171C3A'/><rect x='22' y='38' width='56' height='40' fill='%23FFC470'/><polygon points='18,38 82,38 74,24 26,24' fill='%23E4654A'/></svg>">
+<style>
+  :root {
+    --dusk: #171C3A;
+    --dusk-deep: #10142B;
+    --dusk-panel: #1E2449;
+    --line: #313A6B;
+    --cream: #F3E9D7;
+    --muted: #A9A6C2;
+    --glow: #FFC470;
+    --coral: #E4654A;
+    --mint: #7FD1B9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dusk);
+    color: var(--cream);
+    font-family: 'Karla', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.08; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap { width: min(1180px, 92%); margin: 0 auto; }
+
+  /* ---------- NAV ---------- */
+  header.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  }
+  .top-inner {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 1.4rem 0;
+  }
+  .wordmark {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 1.2rem; text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .wordmark span { color: var(--glow); }
+  .top-links { display: flex; gap: 1.6rem; list-style: none; }
+  .top-links a {
+    text-decoration: none; color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace; font-size: .8rem;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .top-links a:hover { color: var(--cream); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, #121630 0%, #1B2145 34%, #33305E 62%, #59416B 82%, #7E4F63 94%, #A05F55 100%);
+    padding-top: 7.5rem;
+    overflow: hidden;
+  }
+  .hero-copy { position: relative; z-index: 5; max-width: 46rem; padding-bottom: 2.5rem; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--glow);
+    margin-bottom: 1.1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--glow); }
+  .hero p.lede { color: #CFC8DE; max-width: 36rem; margin-bottom: 1.8rem; }
+  .btn-row { display: flex; gap: .9rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: .95rem;
+    padding: .7rem 1.5rem; border-radius: 4px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn-solid { background: var(--glow); color: #2B1E08; }
+  .btn-solid:hover { transform: translateY(-2px); background: #FFD18A; }
+  .btn-ghost { border: 1.5px solid rgba(243,233,215,.45); }
+  .btn-ghost:hover { border-color: var(--cream); transform: translateY(-2px); }
+
+  /* stars */
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i {
+    position: absolute; width: 2px; height: 2px; border-radius: 50%;
+    background: rgba(243,233,215,.7);
+  }
+
+  /* ---------- THE STREET ---------- */
+  .street-scroll {
+    position: relative; z-index: 4;
+    overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+  .street-scroll svg {
+    display: block;
+    min-width: 1240px;
+    width: 100%; height: auto;
+  }
+  .scroll-hint {
+    display: none;
+    font-family: 'IBM Plex Mono', monospace; font-size: .75rem;
+    color: var(--muted); text-align: center; padding: .5rem 0 0;
+    position: relative; z-index: 5;
+  }
+  @media (max-width: 1240px) { .scroll-hint { display: block; } }
+
+  .shop { cursor: pointer; }
+  .shop .lift { transition: transform .25s ease; }
+  .shop:hover .lift, .shop:focus-visible .lift { transform: translateY(-5px); }
+  .shop .winglow { transition: opacity .3s ease; }
+  .shop:hover .winglow-hi, .shop:focus-visible .winglow-hi { opacity: 1; }
+
+  /* lights-on sequence */
+  .winglow { opacity: 0; }
+  .lights-on .winglow { animation: lighton .5s ease forwards; }
+  .winglow-hi { opacity: 0 !important; }
+  .lights-on .winglow-hi { animation: none; }
+  @keyframes lighton { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .winglow { opacity: 1; animation: none !important; }
+    html { scroll-behavior: auto; }
+    .shop .lift, .btn { transition: none; }
+  }
+
+  .street-caption {
+    position: relative; z-index: 5;
+    background: var(--dusk-deep);
+    border-top: 1px solid var(--line);
+    padding: .85rem 0;
+  }
+  .street-caption .wrap {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace; font-size: .78rem;
+    letter-spacing: .06em; color: var(--muted); text-transform: uppercase;
+  }
+  #now-viewing em { font-style: normal; color: var(--glow); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 5.5rem 0; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 2.6rem; flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; }
+  .section-head .tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: .78rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--glow);
+  }
+
+  /* directory */
+  #directory { background: var(--dusk-deep); }
+  .dir-table { width: 100%; border-collapse: collapse; }
+  .dir-table th {
+    font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: .72rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    text-align: left; padding: 0 .8rem .7rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .dir-table td {
+    padding: .85rem .8rem;
+    border-bottom: 1px solid rgba(49,58,107,.45);
+    vertical-align: baseline;
+  }
+  .dir-table td.name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+  .dir-table td.trade { color: var(--muted); }
+  .dir-table td.go { text-align: right; white-space: nowrap; }
+  .dir-table a.visit {
+    font-family: 'IBM Plex Mono', monospace; font-size: .8rem;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--glow); text-decoration: none;
+  }
+  .dir-table a.visit:hover { text-decoration: underline; }
+  .dir-table .soon {
+    font-family: 'IBM Plex Mono', monospace; font-size: .8rem;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  }
+  .dir-table tr:hover td { background: rgba(49,58,107,.18); }
+
+  /* how I build */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .how-card {
+    background: var(--dusk-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1.8rem 1.6rem;
+  }
+  .how-card .mono {
+    font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--mint); display: block; margin-bottom: .8rem;
+  }
+  .how-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .6rem; }
+  .how-card p { color: var(--muted); font-size: .98rem; }
+  @media (max-width: 820px) { .how-grid { grid-template-columns: 1fr; } }
+
+  /* contact */
+  #contact { background: linear-gradient(180deg, var(--dusk) 0%, var(--dusk-deep) 100%); text-align: center; }
+  #contact h2 {
+    font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 800;
+    max-width: 22ch; margin: 0 auto 1.1rem;
+  }
+  #contact h2 em { font-style: normal; color: var(--glow); }
+  #contact p { color: var(--muted); max-width: 34rem; margin: 0 auto 2rem; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 0;
+    background: var(--dusk-deep);
+  }
+  footer .wrap {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace; font-size: .76rem;
+    letter-spacing: .06em; color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--cream); }
+
+  @media (max-width: 640px) {
+    .top-links { display: none; }
+    .dir-table td.trade { display: none; }
+    .dir-table th.th-trade { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="#">Jay<span>&nbsp;Hughes</span></a>
+    <ul class="top-links">
+      <li><a href="#directory">Directory</a></li>
+      <li><a href="#how">How I build</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Jay Hughes · Web developer</p>
+    <h1>Every one of these shops is a website <em>I built by hand.</em></h1>
+    <p class="lede">Restaurants, barbershops, ministries, tire shops — real businesses, each with a custom site written from scratch. No templates. No page builders. Click a storefront to step inside.</p>
+    <div class="btn-row">
+      <a class="btn btn-solid" href="#contact">Get a storefront</a>
+      <a class="btn btn-ghost" href="#directory">Browse the directory</a>
+    </div>
+  </div>
+
+  <div class="street-scroll" id="street-scroll">
+    <svg id="street" viewBox="0 0 1660 430" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="An illustrated street of storefronts. Each shop is a website Jay built — click one to visit it.">
+      <defs>
+        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+      </defs>
+      <g id="buildings"></g>
+      <!-- sidewalk + road -->
+      <rect x="0" y="392" width="1660" height="10" fill="#0D1126"/>
+      <rect x="0" y="402" width="1660" height="28" fill="#0A0D1F"/>
+      <g id="roadline" stroke="#3A3457" stroke-width="3" stroke-dasharray="26 20">
+        <line x1="0" y1="418" x2="1660" y2="418"/>
+      </g>
+    </svg>
+  </div>
+  <p class="scroll-hint">← scroll the street →</p>
+
+  <div class="street-caption">
+    <div class="wrap">
+      <span id="now-viewing">Hover a shop to see who lives there</span>
+      <span>Main St · pop. 14 sites &amp; counting</span>
+    </div>
+  </div>
+</div>
+
+<section id="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Street directory</span>
+      <h2>Everything on the block</h2>
+    </div>
+    <table class="dir-table">
+      <thead>
+        <tr><th>Business</th><th class="th-trade">Trade</th><th></th></tr>
+      </thead>
+      <tbody id="dir-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">How I build</span>
+      <h2>Three things every client gets</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="mono">01 · The craft</span>
+        <h3>Written by hand</h3>
+        <p>Every line of HTML, CSS, and JavaScript is written for your business — not assembled from a theme. Your site looks like your shop, not like everyone else's.</p>
+      </div>
+      <div class="how-card">
+        <span class="mono">02 · The speed</span>
+        <h3>Fast and light</h3>
+        <p>No page-builder bloat. These sites are lean static pages that load fast on a phone in a parking lot, which is where your customers actually are.</p>
+      </div>
+      <div class="how-card">
+        <span class="mono">03 · The keys</span>
+        <h3>Yours to keep</h3>
+        <p>Your site lives in your own repository with free hosting. No monthly builder subscription holding your storefront hostage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Got a business? <em>Let's give it a storefront.</em></h2>
+    <p>Tell me what you do and what you want people to feel when they find you. I'll take it from there.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-solid" href="mailto:jhughes281@gmail.com">Email jhughes281@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/jhughes281" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Jay Hughes</span>
+    <span>Hand-coded, like everything else on this street.</span>
+  </div>
+</footer>
+
+<script>
+/* ------- data: one entry per storefront on the street ------- */
+const SHOPS = [
+  { name: 'Soca Table', trade: 'Caribbean catering', url: 'https://jhughes281.github.io/soca-table-site/',
+    w: 190, h: 235, facade: '#C7512F', trim: '#F2B33D', roof: 'parapet',
+    awning: { c1: '#F2B33D', c2: '#1E1E1E' }, win: 'sq', sign: { bg: '#1E1E1E', fg: '#F2B33D' } },
+  { name: 'Dolce Gelo', trade: 'Italian ice & gelato', url: 'https://jhughes281.github.io/italian-ice-site/',
+    w: 170, h: 205, facade: '#D993A4', trim: '#F6E3E8', roof: 'flat',
+    awning: { c1: '#F6E3E8', c2: '#8FCDBE', scallop: true }, win: 'arch', sign: { bg: '#8FCDBE', fg: '#3A2A2E' } },
+  { name: 'Crown & Blade', trade: 'Barbershop', url: 'https://jhughes281.github.io/crown-blade-barber/',
+    w: 175, h: 250, facade: '#23252F', trim: '#C9A24B', roof: 'parapet',
+    win: 'sq', sign: { bg: '#14151C', fg: '#C9A24B' }, extra: 'barberpole' },
+  { name: 'Mudbuggin Seafood', trade: 'Seafood restaurant', url: 'https://mudbugginseafood.com/',
+    w: 195, h: 215, facade: '#A83A2C', trim: '#F3E9D7', roof: 'gable',
+    awning: { c1: '#F3E9D7', c2: '#A83A2C' }, win: 'sq', sign: { bg: '#F3E9D7', fg: '#7C2418' } },
+  { name: 'Chapter & Pour', trade: 'Books & espresso martinis', url: null,
+    w: 180, h: 260, facade: '#5C2B38', trim: '#C89B5A', roof: 'flat',
+    win: 'arch', sign: { bg: '#3F1C26', fg: '#C89B5A' }, extra: 'hangsign' },
+  { name: 'TreadZone Tires', trade: 'Tire shop', url: 'https://jhughes281.github.io/treadzone-tires/',
+    w: 205, h: 195, facade: '#3A3F47', trim: '#F26722', roof: 'flat',
+    win: 'wide', sign: { bg: '#F26722', fg: '#16181C' } },
+  { name: 'DJ Mikey', trade: 'DJ & events', url: 'https://jhughes281.github.io/dj-mikey-site/',
+    w: 165, h: 240, facade: '#2A2150', trim: '#B78BFF', roof: 'parapet',
+    win: 'sq', sign: { bg: '#1A1338', fg: '#B78BFF' }, extra: 'neon' },
+  { name: 'Sacred Waters Ministry', trade: 'Church', url: 'https://jhughes281.github.io/sacred-waters-ministry/',
+    w: 185, h: 225, facade: '#7799B8', trim: '#F3E9D7', roof: 'steeple',
+    win: 'arch', sign: { bg: '#F3E9D7', fg: '#33506B' } },
+];
+
+/* the full directory includes street shops plus everything else Jay runs */
+const DIRECTORY = [
+  ...SHOPS.map(s => ({ name: s.name, trade: s.trade, url: s.url })),
+  { name: 'Hughes Strategic Group', trade: 'Consulting', url: 'https://hughesstrategic.net/' },
+  { name: 'HSG Lockers', trade: 'Smart lockers', url: 'https://jhughes281.github.io/HSG-Lockers/' },
+  { name: 'Sacred Springs Ministry', trade: 'Church', url: 'https://jhughes281.github.io/sacred-springs-ministry/' },
+  { name: 'B-R-I Temple', trade: 'Temple', url: 'https://jhughes281.github.io/bri-temple/' },
+  { name: "L'nu'k Government", trade: 'Departmental org chart', url: 'https://jhughes281.github.io/lnuk-org-chart/' },
+  { name: 'TreadZone Auto Group', trade: 'Auto sourcing & fleet', url: 'https://jhughes281.github.io/treadzone-auto-group/' },
+];
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const GROUND = 392;
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+function buildShop(s, x, index) {
+  const top = GROUND - s.h;
+  const link = document.createElementNS(SVGNS, 'a');
+  if (s.url) {
+    link.setAttribute('href', s.url);
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+  }
+  link.setAttribute('class', 'shop');
+  link.setAttribute('aria-label', s.name + ' — ' + s.trade + (s.url ? ' (opens the live site)' : ' (opening soon)'));
+
+  const lift = el('g', { class: 'lift' }, link);
+  const t = el('title', {}, lift);
+  t.textContent = s.name + ' · ' + s.trade;
+
+  // facade
+  el('rect', { x, y: top, width: s.w, height: s.h, fill: s.facade }, lift);
+  // subtle left shadow for depth
+  el('rect', { x, y: top, width: 10, height: s.h, fill: 'rgba(0,0,0,.22)' }, lift);
+
+  // roofline
+  if (s.roof === 'parapet') {
+    el('rect', { x: x - 7, y: top - 12, width: s.w + 14, height: 12, fill: s.trim || s.facade }, lift);
+  } else if (s.roof === 'gable') {
+    el('polygon', { points: `${x - 6},${top} ${x + s.w + 6},${top} ${x + s.w / 2},${top - 42}`, fill: s.trim }, lift);
+  } else if (s.roof === 'steeple') {
+    el('polygon', { points: `${x - 6},${top} ${x + s.w + 6},${top} ${x + s.w / 2},${top - 48}`, fill: s.trim }, lift);
+    el('rect', { x: x + s.w / 2 - 2, y: top - 72, width: 4, height: 26, fill: s.trim }, lift);
+    el('rect', { x: x + s.w / 2 - 9, y: top - 64, width: 18, height: 4, fill: s.trim }, lift);
+  } else {
+    el('rect', { x: x - 5, y: top - 6, width: s.w + 10, height: 6, fill: 'rgba(0,0,0,.3)' }, lift);
+  }
+
+  // sign band
+  const signY = top + 18;
+  el('rect', { x: x + 14, y: signY, width: s.w - 28, height: 34, rx: 3, fill: s.sign.bg }, lift);
+  const txt = el('text', {
+    x: x + s.w / 2, y: signY + 23, fill: s.sign.fg, 'text-anchor': 'middle',
+    'font-family': "'Bricolage Grotesque', sans-serif", 'font-weight': '700',
+    'font-size': s.name.length > 16 ? '13' : '15', 'letter-spacing': '.06em',
+  }, lift);
+  txt.textContent = s.name.toUpperCase();
+  if (s.extra === 'neon') {
+    el('rect', { x: x + 14, y: signY, width: s.w - 28, height: 34, rx: 3, fill: 'none',
+      stroke: s.sign.fg, 'stroke-width': 1.5, filter: 'url(#soft)', class: 'winglow' }, lift)
+      .style.animationDelay = (0.25 + index * 0.18) + 's';
+  }
+
+  // awning
+  const awnY = signY + 44;
+  if (s.awning) {
+    const stripes = 7, sw = (s.w - 20) / stripes;
+    for (let i = 0; i < stripes; i++) {
+      el('rect', { x: x + 10 + i * sw, y: awnY, width: sw + .5, height: 22,
+        fill: i % 2 ? s.awning.c2 : s.awning.c1 }, lift);
+    }
+    if (s.awning.scallop) {
+      for (let i = 0; i < stripes; i++) {
+        el('circle', { cx: x + 10 + i * sw + sw / 2, cy: awnY + 22, r: sw / 2,
+          fill: i % 2 ? s.awning.c2 : s.awning.c1 }, lift);
+      }
+    } else {
+      el('rect', { x: x + 10, y: awnY + 22, width: s.w - 20, height: 4, fill: 'rgba(0,0,0,.25)' }, lift);
+    }
+  }
+
+  // window with glow (two layers: ambient lit + hover-bright)
+  const winTop = awnY + (s.awning ? 38 : 14);
+  const winH = GROUND - 14 - winTop;
+  const doorW = 40;
+  const winW = s.w - 42 - doorW;
+  const wx = x + 16, wy = winTop;
+  const delay = (0.25 + index * 0.18) + 's';
+
+  el('ellipse', { cx: wx + winW / 2, cy: wy + winH / 2, rx: winW * .8, ry: winH * .9,
+    fill: '#FFC470', opacity: .35, filter: 'url(#soft)', class: 'winglow' }, lift)
+    .style.animationDelay = delay;
+
+  if (s.win === 'arch') {
+    el('path', { d: `M${wx},${wy + winH} L${wx},${wy + 24} Q${wx + winW / 2},${wy - 18} ${wx + winW},${wy + 24} L${wx + winW},${wy + winH} Z`,
+      fill: '#2A2340' }, lift);
+    const litArch = el('path', { d: `M${wx + 4},${wy + winH} L${wx + 4},${wy + 25} Q${wx + winW / 2},${wy - 10} ${wx + winW - 4},${wy + 25} L${wx + winW - 4},${wy + winH} Z`,
+      fill: '#FFC470', class: 'winglow' }, lift);
+    litArch.style.animationDelay = delay;
+    el('path', { d: `M${wx + 4},${wy + winH} L${wx + 4},${wy + 25} Q${wx + winW / 2},${wy - 10} ${wx + winW - 4},${wy + 25} L${wx + winW - 4},${wy + winH} Z`,
+      fill: '#FFE0AE', class: 'winglow-hi' }, lift);
+  } else {
+    el('rect', { x: wx, y: wy, width: winW, height: winH, fill: '#2A2340' }, lift);
+    const lit = el('rect', { x: wx + 4, y: wy + 4, width: winW - 8, height: winH - 8,
+      fill: '#FFC470', class: 'winglow' }, lift);
+    lit.style.animationDelay = delay;
+    el('rect', { x: wx + 4, y: wy + 4, width: winW - 8, height: winH - 8,
+      fill: '#FFE0AE', class: 'winglow-hi' }, lift);
+    if (s.win === 'wide') {
+      el('line', { x1: wx + winW / 2, y1: wy, x2: wx + winW / 2, y2: wy + winH, stroke: '#2A2340', 'stroke-width': 4 }, lift);
+    }
+  }
+  // mullion
+  el('line', { x1: wx, y1: wy + winH * .55, x2: wx + winW, y2: wy + winH * .55, stroke: '#2A2340', 'stroke-width': 3 }, lift);
+
+  // door
+  const dx = x + s.w - doorW - 14;
+  el('rect', { x: dx, y: GROUND - 78, width: doorW, height: 78, fill: '#231D38' }, lift);
+  const doorLit = el('rect', { x: dx + 6, y: GROUND - 70, width: doorW - 12, height: 34, fill: '#FFC470', opacity: .8, class: 'winglow' }, lift);
+  doorLit.style.animationDelay = delay;
+  el('circle', { cx: dx + doorW - 8, cy: GROUND - 36, r: 2.5, fill: s.trim || '#C9A24B' }, lift);
+
+  // extras
+  if (s.extra === 'barberpole') {
+    const px = x + s.w - 4;
+    el('rect', { x: px, y: winTop - 6, width: 10, height: 46, rx: 5, fill: '#F3E9D7' }, lift);
+    for (let i = 0; i < 4; i++) {
+      el('rect', { x: px, y: winTop - 2 + i * 11, width: 10, height: 5,
+        fill: i % 2 ? '#B23A2E' : '#3E5C8A', rx: 2 }, lift);
+    }
+  }
+  if (s.extra === 'hangsign') {
+    el('line', { x1: x - 2, y1: signY + 40, x2: x - 2, y2: signY + 54, stroke: s.trim, 'stroke-width': 2 }, lift);
+    el('rect', { x: x - 26, y: signY + 54, width: 48, height: 20, rx: 3, fill: s.trim }, lift);
+    const bk = el('text', { x: x - 2, y: signY + 68, 'text-anchor': 'middle', 'font-size': '11',
+      'font-family': "'IBM Plex Mono', monospace", fill: '#3F1C26' }, lift);
+    bk.textContent = 'OPEN';
+  }
+
+  return link;
+}
+
+function buildLamp(x, index) {
+  const g = el('g', {});
+  el('line', { x1: x, y1: GROUND, x2: x, y2: GROUND - 110, stroke: '#0D1126', 'stroke-width': 5 }, g);
+  el('circle', { cx: x, cy: GROUND - 118, r: 7, fill: '#FFC470', class: 'winglow' }, g)
+    .style.animationDelay = (0.1 + index * 0.3) + 's';
+  el('circle', { cx: x, cy: GROUND - 118, r: 20, fill: '#FFC470', opacity: .25, filter: 'url(#soft)', class: 'winglow' }, g)
+    .style.animationDelay = (0.1 + index * 0.3) + 's';
+  return g;
+}
+
+/* ------- assemble street ------- */
+const buildings = document.getElementById('buildings');
+const svg = document.getElementById('street');
+let x = 46, lampCount = 0;
+SHOPS.forEach((s, i) => {
+  buildings.appendChild(buildShop(s, x, i));
+  x += s.w + 14;
+  if (i === 2 || i === 5) {           // lamps at two natural gaps
+    buildings.appendChild(buildLamp(x + 8, lampCount++));
+    x += 34;
+  }
+});
+svg.setAttribute('viewBox', `0 0 ${x + 46} 430`);
+document.querySelector('.street-scroll svg').style.minWidth = Math.min(x + 46, 1660) + 'px';
+
+/* moon */
+el('circle', { cx: x - 40, cy: 52, r: 22, fill: '#F3E9D7', opacity: .9 }, buildings);
+el('circle', { cx: x - 52, cy: 46, r: 20, fill: '#1B2145' }, buildings);
+
+/* stars in hero */
+const starBox = document.getElementById('stars');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('i');
+  s.style.left = (i * 61 % 100) + '%';
+  s.style.top = ((i * 37 % 55)) + '%';
+  s.style.opacity = .25 + (i * 13 % 60) / 100;
+  starBox.appendChild(s);
+}
+
+/* lights-on once the street is in view (scroll-position check; runs on load too) */
+const scroller = document.getElementById('street-scroll');
+function lightsCheck() {
+  const r = scroller.getBoundingClientRect();
+  if (r.top < window.innerHeight - 60 && r.bottom > 0) {
+    svg.classList.add('lights-on');
+    window.removeEventListener('scroll', lightsCheck);
+  }
+}
+window.addEventListener('scroll', lightsCheck, { passive: true });
+lightsCheck();
+
+/* caption follows hover */
+const caption = document.getElementById('now-viewing');
+const captionDefault = caption.innerHTML;
+document.querySelectorAll('.shop').forEach((a, i) => {
+  const s = SHOPS[i];
+  const show = () => caption.innerHTML = `<em>${s.name}</em> · ${s.trade}${s.url ? '' : ' · opening soon'}`;
+  const hide = () => caption.innerHTML = captionDefault;
+  a.addEventListener('mouseenter', show);
+  a.addEventListener('mouseleave', hide);
+  a.addEventListener('focus', show);
+  a.addEventListener('blur', hide);
+});
+
+/* directory table */
+const dirBody = document.getElementById('dir-body');
+DIRECTORY.forEach(d => {
+  const tr = document.createElement('tr');
+  tr.innerHTML =
+    `<td class="name">${d.name}</td>` +
+    `<td class="trade">${d.trade}</td>` +
+    `<td class="go">${d.url
+      ? `<a class="visit" href="${d.url}" target="_blank" rel="noopener">Visit ↗</a>`
+      : `<span class="soon">Opening soon</span>`}</td>`;
+  dirBody.appendChild(tr);
+});
+</script>
+</body>
+</html>
